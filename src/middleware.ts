@@ -2,11 +2,13 @@ import { defineMiddleware } from "astro:middleware";
 import adminTheme from "./styles/emdash.css?url";
 
 export const onRequest = defineMiddleware(async ({ url }, next) => {
-  const response = await next();
-  if (
-    !/^\/_emdash\/admin(?:\/|$)/.test(url.pathname) ||
-    !response.headers.get("content-type")?.startsWith("text/html")
-  ) {
+  let response = await next();
+  const html = response.headers.get("content-type")?.startsWith("text/html");
+  if (html || response.status >= 400) {
+    response = new Response(response.body, response);
+    response.headers.set("Cache-Control", "no-store");
+  }
+  if (!html || !/^\/_emdash\/admin(?:\/|$)/.test(url.pathname)) {
     return response;
   }
 

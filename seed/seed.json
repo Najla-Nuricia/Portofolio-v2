@@ -3,6 +3,10 @@
   "meta": {
     "name": "Najla Portfolio"
   },
+  "settings": {
+    "title": "Najla Nuricia Laudy",
+    "tagline": "Game Artist & Developer"
+  },
   "collections": [
     {
       "slug": "profile",

@@ -52,13 +52,16 @@ export default Alchemy.Stack(
       main: "./dist/server/entry.mjs",
       assets: "./dist/client",
       compatibility: { date: "2026-10-12", flags: ["nodejs_compat"] },
-      cache: { enabled: true, crossVersionCache: true },
+      cache: { enabled: false, crossVersionCache: false },
       domain,
       workersDev: false,
       env: {
         ART_BUCKET: artBucket,
         DATABASE: database,
         SESSION: sessions,
+        PORTFOLIO_IMPORT_KEY: yield* Config.Redacted("PORTFOLIO_IMPORT_KEY").pipe(
+          Config.withDefault(Redacted.make("")),
+        ),
         EMDASH_SITE_URL: `https://${domain}`,
         EMDASH_ENCRYPTION_KEY: Output.map(encryptionKey, (hex) => {
           const key = Uint8Array.fromHex(Redacted.value(hex)).toBase64({

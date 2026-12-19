@@ -39,7 +39,12 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      - run: bun run deploy:ci
+      - name: Deploy and initialize portfolio
+        run: |
+          export PORTFOLIO_IMPORT_KEY=$(openssl rand -hex 32)
+          echo "::add-mask::$PORTFOLIO_IMPORT_KEY"
+          bun run deploy:ci
+          bash scripts/initialize.sh "https://$PORTFOLIO_DOMAIN"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

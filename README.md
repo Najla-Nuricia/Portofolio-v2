@@ -18,6 +18,8 @@ Local D1 and R2 live under `.wrangler/state`. For a production-style local previ
 
 ## Deployment
 
-Main pushes trigger Alchemy. Before release, back up D1 and R2, compare the public gallery to the seed, and configure a separate persistent `EMDASH_ENCRYPTION_KEY` in GitHub Actions alongside the Cloudflare credentials. Review the Alchemy plan for the existing stage before applying it. Keep `PortfolioDatabase` and `PortfolioArt` in place. KV stores Astro sessions. Access restricts the admin and setup paths to the configured authors.
+Main pushes trigger Alchemy. Before release, back up D1 and R2 and compare the public gallery to the seed. Review the Alchemy plan for the existing stage before applying it. Keep `PortfolioDatabase` and `PortfolioArt` in place. KV stores Astro sessions. Access restricts the admin and setup paths to the configured authors.
+
+Alchemy generates `EmDashEncryptionKey` once per stage and supplies it to the Worker as the `EMDASH_ENCRYPTION_KEY` secret. Protect and back up the Alchemy state alongside D1. Replacing the resource or losing its state makes previously encrypted plugin settings unreadable. GitHub Actions only needs the Cloudflare credentials.
 
 Complete production setup with the initial content enabled before directing visitors to the new Worker. The import downloads project media from the pinned Git revision into R2. Existing public art retains its `/media/art/` URLs and original R2 objects. Hidden art is not imported. New images uploaded through EmDash use its media library. Local edits and passkeys do not transfer to production.

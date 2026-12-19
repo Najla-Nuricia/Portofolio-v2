@@ -1,10 +1,11 @@
 import * as Alchemy from "alchemy";
+import * as Output from "alchemy/Output";
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 
 const DOMAIN = Config.String("PORTFOLIO_DOMAIN").pipe(Config.withDefault("nacia.ryuko.my.id"));
-const ENCRYPTION_KEY = Config.Redacted("EMDASH_ENCRYPTION_KEY");
 const AUTHOR_EMAILS = Config.String("CF_ACCESS_AUTHOR_EMAILS").pipe(
   Config.withDefault("syahrul4w@gmail.com,najlalaudy@gmail.com"),
   Config.map((emails) =>
@@ -20,6 +21,7 @@ export default Alchemy.Stack(
   { providers: Cloudflare.providers(), state: Cloudflare.state() },
   Effect.gen(function* () {
     const domain = yield* DOMAIN;
+    const encryptionKey = yield* Alchemy.makeRandom("EmDashEncryptionKey", { bytes: 32 });
     const artBucket = yield* Cloudflare.R2.Bucket("PortfolioArt");
     const sessions = yield* Cloudflare.KV.Namespace("PortfolioSessions");
     const database = yield* Cloudflare.D1.Database("PortfolioDatabase", {
@@ -58,7 +60,13 @@ export default Alchemy.Stack(
         DATABASE: database,
         SESSION: sessions,
         EMDASH_SITE_URL: `https://${domain}`,
-        EMDASH_ENCRYPTION_KEY: yield* ENCRYPTION_KEY,
+        EMDASH_ENCRYPTION_KEY: Output.map(encryptionKey, (hex) => {
+          const key = Uint8Array.fromHex(Redacted.value(hex)).toBase64({
+            alphabet: "base64url",
+            omitPadding: true,
+          });
+          return Redacted.make(`emdash_enc_v1_${key}`);
+        }),
       },
     });
 

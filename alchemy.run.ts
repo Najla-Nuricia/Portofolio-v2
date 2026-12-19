@@ -38,13 +38,10 @@ export default Alchemy.Stack(
       name: "Najla Portfolio authoring area",
       type: "self_hosted",
       domain: `${domain}/_emdash/admin`,
-      policies: [authors.policyId],
-      sessionDuration: "24h",
-    });
-    yield* Cloudflare.Access.Application("PortfolioSetup", {
-      name: "Najla Portfolio setup",
-      type: "self_hosted",
-      domain: `${domain}/_emdash/api/setup`,
+      destinations: [
+        { type: "public", uri: `${domain}/_emdash/admin` },
+        { type: "public", uri: `${domain}/_emdash/api/setup` },
+      ],
       policies: [authors.policyId],
       sessionDuration: "24h",
     });

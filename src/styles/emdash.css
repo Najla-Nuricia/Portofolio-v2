@@ -1,0 +1,44 @@
+/* Kumo uses white text on primary buttons, so use a deeper rose than the hero. */
+html[data-theme="classic"][data-mode] {
+  --color-kumo-brand: #b52c56;
+  --color-kumo-brand-hover: #922044;
+  --color-kumo-focus: #db547a;
+  --color-kumo-canvas: #fff5f7;
+  --color-kumo-elevated: #fff8fa;
+  --color-kumo-control: #fffbfc;
+  --color-kumo-tint: #ffe6ed;
+  --color-kumo-line: #edc8d2;
+  --color-kumo-hairline: #f4d6de;
+  --color-kumo-contrast: #60293a;
+  --text-color-kumo-default: #542331;
+  --text-color-kumo-strong: #441827;
+  --text-color-kumo-subtle: #805263;
+  --text-color-kumo-placeholder: #976777;
+  --text-color-kumo-link: var(--color-kumo-brand);
+  --text-color-kumo-brand: var(--color-kumo-brand);
+}
+
+html[data-theme="classic"][data-mode="dark"] {
+  --color-kumo-canvas: #25141b;
+  --color-kumo-base: #301d25;
+  --color-kumo-elevated: #3c222e;
+  --color-kumo-control: #29171f;
+  --color-kumo-tint: #542837;
+  --color-kumo-line: #704150;
+  --color-kumo-hairline: #593442;
+  --color-kumo-contrast: #ffd7e1;
+  --text-color-kumo-default: #fff0f4;
+  --text-color-kumo-strong: #fff8fa;
+  --text-color-kumo-subtle: #e2b8c4;
+  --text-color-kumo-placeholder: #c89fac;
+  --text-color-kumo-link: #ff9ab4;
+  --text-color-kumo-brand: #ff9ab4;
+}
+
+#admin-root .min-h-screen.bg-kumo-base {
+  background-color: var(--color-kumo-canvas);
+}
+
+#admin-root svg[aria-label="EmDash"] path[fill^="url"] {
+  fill: #ff809b;
+}

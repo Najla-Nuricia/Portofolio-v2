@@ -1,4 +1,0 @@
----
-name: Canva
-url: https://www.canva.com/
----

@@ -1,13 +1,10 @@
 import * as Alchemy from "alchemy";
-import * as Cloudflare from "alchemy/Cloudflare";
+import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 
 const DOMAIN = Config.String("PORTFOLIO_DOMAIN").pipe(Config.withDefault("nacia.ryuko.my.id"));
-const GITHUB_REPOSITORY = Config.String("GITHUB_REPOSITORY").pipe(
-  Config.withDefault("Najla-Nuricia/Portofolio-v2"),
-);
-const GITHUB_TOKEN = Config.Redacted("GITHUB_TOKEN");
+const ENCRYPTION_KEY = Config.Redacted("EMDASH_ENCRYPTION_KEY");
 const AUTHOR_EMAILS = Config.String("CF_ACCESS_AUTHOR_EMAILS").pipe(
   Config.withDefault("syahrul4w@gmail.com,najlalaudy@gmail.com"),
   Config.map((emails) =>
@@ -24,6 +21,7 @@ export default Alchemy.Stack(
   Effect.gen(function* () {
     const domain = yield* DOMAIN;
     const artBucket = yield* Cloudflare.R2.Bucket("PortfolioArt");
+    const sessions = yield* Cloudflare.KV.Namespace("PortfolioSessions");
     const database = yield* Cloudflare.D1.Database("PortfolioDatabase", {
       migrations: "./migrations",
     });
@@ -37,21 +35,30 @@ export default Alchemy.Stack(
     yield* Cloudflare.Access.Application("PortfolioAdmin", {
       name: "Najla Portfolio authoring area",
       type: "self_hosted",
-      domain: `${domain}/admin`,
+      domain: `${domain}/_emdash/admin`,
+      policies: [authors.policyId],
+      sessionDuration: "24h",
+    });
+    yield* Cloudflare.Access.Application("PortfolioSetup", {
+      name: "Najla Portfolio setup",
+      type: "self_hosted",
+      domain: `${domain}/_emdash/api/setup`,
       policies: [authors.policyId],
       sessionDuration: "24h",
     });
     const worker = yield* Cloudflare.Worker("Portfolio", {
       main: "./dist/server/entry.mjs",
       assets: "./dist/client",
-      compatibility: { flags: ["nodejs_compat"] },
+      compatibility: { date: "2026-10-12", flags: ["nodejs_compat"] },
       cache: { enabled: true, crossVersionCache: true },
       domain,
+      workersDev: false,
       env: {
         ART_BUCKET: artBucket,
         DATABASE: database,
-        GITHUB_REPOSITORY: yield* GITHUB_REPOSITORY,
-        GITHUB_TOKEN: yield* GITHUB_TOKEN,
+        SESSION: sessions,
+        EMDASH_SITE_URL: `https://${domain}`,
+        EMDASH_ENCRYPTION_KEY: yield* ENCRYPTION_KEY,
       },
     });
 

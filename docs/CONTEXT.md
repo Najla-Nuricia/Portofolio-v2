@@ -1,4 +1,6 @@
-# Najla Portfolio
+# Najla Portfolio before EmDash
+
+This glossary describes the retired Git-backed authoring area. See the [README](../README.md) for the current publishing and storage model.
 
 A public portfolio for Najla Nuricia Laudy, with private authoring tools for maintaining its content.
 

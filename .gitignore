@@ -9,3 +9,5 @@ dist/
 .env.*
 .alchemy
 .amp/portals/*
+.emdash/migrations.json
+.dev.vars

@@ -4,8 +4,8 @@ import { createSignal, onCleanup, onMount, Show } from "solid-js";
 
 interface Artwork {
   src: string;
-  width: number;
-  height: number;
+  width?: number;
+  height?: number;
   title: string;
 }
 

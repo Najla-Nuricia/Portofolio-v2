@@ -1,25 +1,19 @@
 ---
-import { render } from "astro:content";
+import { PortableText } from "emdash/ui";
 import ArtGallery from "../components/ArtGallery";
-import { listArt } from "../lib/database/art";
 import HeroArtwork from "../components/HeroArtwork";
 import MotionReveal from "../components/MotionReveal";
 import ProjectCollection from "../components/ProjectCollection.astro";
 import StudioRail from "../components/StudioRail.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { artUrl } from "../lib/art";
-import { getPortfolio } from "../lib/content";
+import { getPortfolio, imageUrl } from "../lib/content";
 import { formatRange } from "../lib/date";
 
-const { settings, work, projects, education } = await getPortfolio();
-const art = (await listArt()).filter((item) => !item.hidden).map((item) => ({
-  ...item,
-  src: artUrl(item.image),
-}));
-const workDetails = await Promise.all(work.map(async (item) => ({ item, Content: (await render(item)).Content })));
-const educationDetails = await Promise.all(education.map(async (item) => ({ item, Content: (await render(item)).Content })));
-const workGroups = workDetails.reduce<Array<{ organization: string; entries: typeof workDetails }>>((groups, entry) => {
-  const organization = entry.item.data.organization;
+const { settings, work, projects, education, art } = await getPortfolio();
+if (!settings) return new Response("Portfolio awaiting publication", { status: 503 });
+const [first, ...rest] = settings.headline.split(" ");
+const workGroups = work.reduce<Array<{ organization: string; entries: typeof work }>>((groups, entry) => {
+  const organization = entry.data.organization;
   const group = groups.find((candidate) => candidate.organization === organization);
 
   if (group) {
@@ -32,13 +26,13 @@ const workGroups = workDetails.reduce<Array<{ organization: string; entries: typ
 }, []);
 workGroups.forEach((group) => {
   group.entries = group.entries.toSorted(
-    (a, b) => a.item.data.startDate.getTime() - b.item.data.startDate.getTime(),
+    (a, b) => a.data.start_date.localeCompare(b.data.start_date),
   );
 });
 
 ---
 
-<BaseLayout title={settings.seoTitle} description={settings.seoDescription} image={projects[0]?.data.cover.src}>
+<BaseLayout title={settings.seo_title} description={settings.seo_description} image={projects[0] && imageUrl(projects[0].data.cover)}>
   <StudioRail />
   <main id="main-content" class="pb-20 md:pb-0">
     <section class="container grid min-h-svh grid-cols-2 items-center gap-16 py-16 max-[800px]:grid-cols-1 max-[800px]:gap-10 max-[800px]:py-20">
@@ -48,7 +42,7 @@ workGroups.forEach((group) => {
           <span>{settings.eyebrow}</span>
         </div>
         <h1 class="m-0 text-[clamp(4rem,9vw,8.5rem)] leading-[.82] tracking-[-.055em]">
-          Najla<br /><span class="text-primary">Nuricia</span>
+          {first}<br /><span class="text-primary">{rest.join(" ")}</span>
         </h1>
         <p class="mt-9 max-w-xl text-[clamp(1rem,1.7vw,1.25rem)] leading-[1.65] text-muted-foreground">{settings.bio}</p>
         <div class="mt-8 flex flex-wrap gap-3">
@@ -57,15 +51,15 @@ workGroups.forEach((group) => {
         </div>
       </MotionReveal>
 
-      <HeroArtwork
+      {projects.length > 0 && <HeroArtwork
         client:load
         artworks={projects.map((project) => ({
-          src: project.data.cover.src,
+          src: imageUrl(project.data.cover),
           width: project.data.cover.width,
           height: project.data.cover.height,
           title: project.data.title,
         }))}
-      />
+      />}
     </section>
 
     <section id="work" class="border-y bg-card/75 py-20 shadow-[inset_0_1px_0_white,inset_0_-1px_0_white] sm:py-24">
@@ -98,7 +92,7 @@ workGroups.forEach((group) => {
                         </span>
                       </header>
                       <ol class="relative m-0 list-none space-y-8 p-0 before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-primary/30">
-                        {group.entries.map(({ item, Content }, index) => (
+                        {group.entries.map((item, index) => (
                           <li class="group relative pl-7">
                             <span
                               aria-hidden="true"
@@ -112,10 +106,10 @@ workGroups.forEach((group) => {
                                 {item.data.role}
                               </h5>
                               <time class="whitespace-nowrap pt-1 font-mono text-[10px] uppercase tracking-[.08em] text-muted-foreground">
-                                {formatRange(item.data.startDate, item.data.endDate)}
+                                {formatRange(item.data.start_date, item.data.end_date)}
                               </time>
                             </div>
-                            <div class="prose mt-4 max-w-2xl text-sm leading-7 text-muted-foreground"><Content /></div>
+                            <div class="prose mt-4 max-w-2xl text-sm leading-7 text-muted-foreground"><PortableText value={item.data.content ?? []} /></div>
                           </li>
                         ))}
                       </ol>
@@ -132,7 +126,7 @@ workGroups.forEach((group) => {
                   <span class="font-mono text-[10px] uppercase tracking-[.14em] text-muted-foreground">Formal study</span>
                 </div>
                 <div>
-                  {educationDetails.map(({ item, Content }, index) => (
+                  {education.map((item, index) => (
                     <MotionReveal client:visible delay={index * 0.08}>
                       <article class="group grid grid-cols-[2.25rem_1fr] gap-x-4 border-b border-foreground/15 py-7 sm:grid-cols-[2.25rem_1fr_auto] sm:gap-x-6">
                         <span class="pt-1 font-mono text-[10px] text-primary">0{index + 1}</span>
@@ -141,10 +135,10 @@ workGroups.forEach((group) => {
                           <h4 class="m-0 text-[clamp(1.6rem,3vw,2.4rem)] leading-none tracking-[-.035em] transition-transform duration-300 group-hover:translate-x-1">
                             {item.data.title}
                           </h4>
-                          <div class="prose mt-4 max-w-2xl text-sm leading-7 text-muted-foreground"><Content /></div>
+                          <div class="prose mt-4 max-w-2xl text-sm leading-7 text-muted-foreground"><PortableText value={item.data.content ?? []} /></div>
                         </div>
                         <time class="col-start-2 mt-4 whitespace-nowrap font-mono text-[10px] uppercase tracking-[.08em] text-muted-foreground sm:col-start-3 sm:row-start-1 sm:mt-1">
-                          {formatRange(item.data.startDate, item.data.endDate)}
+                          {formatRange(item.data.start_date, item.data.end_date)}
                         </time>
                       </article>
                     </MotionReveal>
@@ -204,9 +198,9 @@ workGroups.forEach((group) => {
         <div class="mt-14 grid grid-cols-[1fr_auto] items-center gap-6 border-t pt-5 text-xs text-muted-foreground max-[620px]:grid-cols-1 max-[620px]:gap-4">
           <span>© {new Date().getFullYear()} {settings.name}</span>
           <nav aria-label="Social links" class="flex flex-wrap gap-x-6 gap-y-3">
-            <a class="hover:text-foreground" href={settings.itchUrl}>Itch.io</a>
-            <a class="hover:text-foreground" href={settings.githubUrl}>GitHub</a>
-            <a class="hover:text-foreground" href={settings.linkedinUrl}>LinkedIn</a>
+            <a class="hover:text-foreground" href={settings.itch_url}>Itch.io</a>
+            <a class="hover:text-foreground" href={settings.github_url}>GitHub</a>
+            <a class="hover:text-foreground" href={settings.linkedin_url}>LinkedIn</a>
           </nav>
         </div>
       </div>

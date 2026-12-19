@@ -1,27 +1,41 @@
-import { getCollection, getEntry } from "astro:content";
+import { getEmDashCollection } from "emdash";
+import type { Project } from "../../emdash-env";
 
-export const byOrder = <T extends { data: { order: number } }>(items: T[]) =>
-  items.toSorted((a, b) => a.data.order - b.data.order);
+export function imageUrl(image: Project["cover"]) {
+  return image.src ?? `/_emdash/api/media/file/${image.meta?.storageKey}`;
+}
 
-export const byNewest = <T extends { data: { startDate: Date } }>(items: T[]) =>
-  items.toSorted((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime());
+export async function getProjects() {
+  const { entries, error } = await getEmDashCollection("projects", {
+    orderBy: { start_date: "desc" },
+  });
+  if (error) throw error;
+  return entries;
+}
+
+export type ProjectEntry = Awaited<ReturnType<typeof getProjects>>[number];
 
 export async function getPortfolio() {
-  const [settings, work, projects, education, tools] = await Promise.all([
-    getEntry("settings", "settings"),
-    getCollection("work", ({ data }) => data.published),
-    getCollection("project", ({ data }) => data.published),
-    getCollection("education", ({ data }) => data.published),
-    getCollection("tool"),
+  const [profile, work, projects, education, artworks] = await Promise.all([
+    getEmDashCollection("profile", { limit: 1 }),
+    getEmDashCollection("experience", { orderBy: { position: "asc" } }),
+    getProjects(),
+    getEmDashCollection("education", { orderBy: { position: "asc" } }),
+    getEmDashCollection("artworks", { orderBy: { featured: "desc", position: "asc" } }),
   ]);
-
-  if (!settings) throw new Error("Portfolio settings are missing");
-
+  for (const result of [profile, work, education, artworks]) {
+    if (result.error) throw result.error;
+  }
   return {
-    settings: settings.data,
-    work: byOrder(work),
-    projects: byNewest(projects),
-    education: byOrder(education),
-    tools: new Map(tools.map((tool) => [tool.id, tool.data])),
+    settings: profile.entries[0]?.data,
+    work: work.entries,
+    projects,
+    education: education.entries,
+    art: artworks.entries.map(({ id, data }) => ({
+      id,
+      name: data.title,
+      src: imageUrl(data.image),
+      featured: !!data.featured,
+    })),
   };
 }

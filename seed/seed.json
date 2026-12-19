@@ -1,0 +1,2347 @@
+{
+  "version": "1",
+  "meta": {
+    "name": "Najla Portfolio"
+  },
+  "collections": [
+    {
+      "slug": "profile",
+      "label": "Profile",
+      "labelSingular": "Profile",
+      "fields": [
+        {
+          "slug": "name",
+          "label": "Full name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "headline",
+          "label": "Display name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "eyebrow",
+          "label": "Specialties",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "bio",
+          "label": "Bio",
+          "type": "text",
+          "required": true
+        },
+        {
+          "slug": "email",
+          "label": "Email",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "itch_url",
+          "label": "Itch.io",
+          "type": "url",
+          "required": true
+        },
+        {
+          "slug": "github_url",
+          "label": "GitHub",
+          "type": "url",
+          "required": true
+        },
+        {
+          "slug": "linkedin_url",
+          "label": "LinkedIn",
+          "type": "url",
+          "required": true
+        },
+        {
+          "slug": "seo_title",
+          "label": "Page title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "seo_description",
+          "label": "Meta description",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "supports": ["drafts", "revisions"],
+      "routable": false
+    },
+    {
+      "slug": "tools",
+      "label": "Tools",
+      "labelSingular": "Tool",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "link",
+          "label": "Website",
+          "type": "url",
+          "required": false
+        }
+      ],
+      "supports": ["drafts", "revisions"],
+      "routable": false
+    },
+    {
+      "slug": "experience",
+      "label": "Experience",
+      "labelSingular": "Job",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "organization",
+          "label": "Organization",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "role",
+          "label": "Role",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "start_date",
+          "label": "Start date",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "slug": "end_date",
+          "label": "End date",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "slug": "position",
+          "label": "Display order",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "slug": "content",
+          "label": "Details",
+          "type": "portableText",
+          "required": false
+        }
+      ],
+      "supports": ["drafts", "revisions"],
+      "routable": false
+    },
+    {
+      "slug": "education",
+      "label": "Education",
+      "labelSingular": "Qualification",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "organization",
+          "label": "Organization",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "start_date",
+          "label": "Start date",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "slug": "end_date",
+          "label": "End date",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "slug": "position",
+          "label": "Display order",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "slug": "content",
+          "label": "Details",
+          "type": "portableText",
+          "required": false
+        }
+      ],
+      "supports": ["drafts", "revisions"],
+      "routable": false
+    },
+    {
+      "slug": "projects",
+      "label": "Projects",
+      "labelSingular": "Project",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text",
+          "required": true
+        },
+        {
+          "slug": "stage",
+          "label": "Release status",
+          "type": "select",
+          "required": true,
+          "validation": {
+            "options": ["Released", "In development"]
+          }
+        },
+        {
+          "slug": "source_url",
+          "label": "Source URL",
+          "type": "url",
+          "required": true
+        },
+        {
+          "slug": "start_date",
+          "label": "Start date",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "slug": "end_date",
+          "label": "End date",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "slug": "tools",
+          "label": "Tools",
+          "type": "reference",
+          "required": false,
+          "validation": {
+            "targetCollection": "tools",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "work",
+          "label": "Experience",
+          "type": "reference",
+          "required": false,
+          "validation": {
+            "targetCollection": "experience"
+          }
+        },
+        {
+          "slug": "cover",
+          "label": "Cover",
+          "type": "image",
+          "required": true
+        },
+        {
+          "slug": "gallery",
+          "label": "Gallery",
+          "type": "repeater",
+          "required": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "content",
+          "label": "Details",
+          "type": "portableText",
+          "required": false
+        }
+      ],
+      "supports": ["drafts", "revisions"],
+      "routable": true,
+      "urlPattern": "/project/{slug}"
+    },
+    {
+      "slug": "artworks",
+      "label": "Artworks",
+      "labelSingular": "Artwork",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "image",
+          "label": "Artwork",
+          "type": "image",
+          "required": true
+        },
+        {
+          "slug": "position",
+          "label": "Display order",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "slug": "featured",
+          "label": "Featured",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "supports": ["drafts", "revisions"],
+      "routable": false
+    }
+  ],
+  "content": {
+    "profile": [
+      {
+        "id": "settings",
+        "slug": "settings",
+        "status": "published",
+        "data": {
+          "name": "Najla Nuricia Laudy",
+          "eyebrow": "Game artist · Game developer · Technical artist",
+          "bio": "I combine Unity and C# with pixel art, animation, and interface design to create cozy games, expressive characters, readable environments, and production-ready visual systems.",
+          "email": "najlalaudy@gmail.com",
+          "headline": "Najla Nuricia",
+          "itch_url": "https://nacila.itch.io/",
+          "github_url": "https://github.com/Najla-Nuricia",
+          "linkedin_url": "https://www.linkedin.com/in/najlalaudy/",
+          "seo_title": "Najla Nuricia Laudy — Game Artist & Developer",
+          "seo_description": "Portfolio of Najla Nuricia Laudy, a game artist and developer creating pixel art, game UI/UX, Unity experiences, and cozy interactive worlds."
+        }
+      }
+    ],
+    "tools": [
+      {
+        "id": "affinity-designer",
+        "slug": "affinity-designer",
+        "status": "published",
+        "data": {
+          "title": "Affinity Designer",
+          "link": "https://affinity.serif.com/designer/"
+        }
+      },
+      {
+        "id": "aseprite",
+        "slug": "aseprite",
+        "status": "published",
+        "data": {
+          "title": "Aseprite",
+          "link": "https://www.aseprite.org/"
+        }
+      },
+      {
+        "id": "canva",
+        "slug": "canva",
+        "status": "published",
+        "data": {
+          "title": "Canva",
+          "link": "https://www.canva.com/"
+        }
+      },
+      {
+        "id": "csharp",
+        "slug": "csharp",
+        "status": "published",
+        "data": {
+          "title": "C#",
+          "link": "https://learn.microsoft.com/dotnet/csharp/"
+        }
+      },
+      {
+        "id": "figma",
+        "slug": "figma",
+        "status": "published",
+        "data": {
+          "title": "Figma",
+          "link": "https://www.figma.com/"
+        }
+      },
+      {
+        "id": "jitter",
+        "slug": "jitter",
+        "status": "published",
+        "data": {
+          "title": "Jitter",
+          "link": "https://jitter.video/"
+        }
+      },
+      {
+        "id": "krita",
+        "slug": "krita",
+        "status": "published",
+        "data": {
+          "title": "Krita",
+          "link": "https://krita.org/"
+        }
+      },
+      {
+        "id": "lottie",
+        "slug": "lottie",
+        "status": "published",
+        "data": {
+          "title": "Lottie",
+          "link": "https://airbnb.io/lottie/"
+        }
+      },
+      {
+        "id": "unity",
+        "slug": "unity",
+        "status": "published",
+        "data": {
+          "title": "Unity",
+          "link": "https://unity.com/"
+        }
+      }
+    ],
+    "experience": [
+      {
+        "id": "ariverse-studio",
+        "slug": "ariverse-studio",
+        "status": "published",
+        "data": {
+          "title": "2D Pixel Artist at Ariverse Studio",
+          "organization": "Ariverse Studio",
+          "role": "2D Pixel Artist",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k29",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k28",
+                  "text": "Creating production-ready pixel-art characters, environments, props, and visual systems for game projects. The role combines asset development with iteration inside an active studio pipeline in Malang, Indonesia.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "start_date": "2025-09-01",
+          "position": 2
+        }
+      },
+      {
+        "id": "itch-assets-creator",
+        "slug": "itch-assets-creator",
+        "status": "published",
+        "data": {
+          "title": "Asset Creator on Itch.io",
+          "organization": "Itch.io",
+          "role": "Independent Artist",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k2b",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2a",
+                  "text": "Designing, packaging, licensing, and publishing original pixel-art packs for indie developers. The catalog spans cozy RPG environments, animated characters, furniture sets, platformer worlds, and science-fiction farming assets.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "start_date": "2025-08-01",
+          "position": 3
+        }
+      },
+      {
+        "id": "quality-assurance",
+        "slug": "quality-assurance",
+        "status": "published",
+        "data": {
+          "title": "Quality Assurance at Ariverse Studio",
+          "organization": "Ariverse Studio",
+          "role": "Quality Assurance",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k2d",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2c",
+                  "text": "Perform manual testing, including functional, regression, smoke, and sanity testing to ensure features work as expected. Identify and document bugs with clear reproduction steps, expected and actual results, and supporting evidence. Design test cases covering positive, negative, and edge-case scenarios. Develop reusable QA templates for bug reporting and test case tracking to organize test documentation and monitor issue resolution. Conduct UI/UX testing to validate interface consistency, layout, and usability. Track test execution results, verify bug fixes through retesting, and collaborate with developers to improve software quality.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "start_date": "2026-06-01",
+          "position": 1
+        }
+      }
+    ],
+    "education": [
+      {
+        "id": "polinema",
+        "slug": "polinema",
+        "status": "published",
+        "data": {
+          "title": "Bachelor of Applied Informatics Engineering",
+          "organization": "Politeknik Negeri Malang (POLINEMA)",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k2f",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2e",
+                  "text": "Building a practical foundation in software development while specializing through independent and collaborative game projects. Coursework and production work connect programming fundamentals with Unity development, interface design, pixel art, and interactive media.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "start_date": "2024-08-01",
+          "position": 1
+        }
+      }
+    ],
+    "projects": [
+      {
+        "id": "ar-vr-organ",
+        "slug": "ar-vr-organ",
+        "status": "published",
+        "data": {
+          "title": "AR/VR Organ",
+          "description": "A UI/UX system for an immersive 3D learning game about human organs, designed across AR and VR contexts.",
+          "tools": ["$ref:unity", "$ref:figma"],
+          "cover": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/cover.png",
+              "alt": "AR/VR Organ"
+            }
+          },
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/gallery-1.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/gallery-2.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/gallery-3.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/screenshot-2026-07-16-191252.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/screenshot-2026-07-16-191421.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/screenshot-2026-07-16-191437.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/screenshot-2026-07-16-191624.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/screenshot-2026-07-16-191752.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/screenshot-2026-07-16-191825.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/screenshot-2026-07-16-191900.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/section-7.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/section-8.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/section-9.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/ar-vr-organ/screenshot-2026-07-16-191121.png",
+                  "alt": "AR/VR Organ"
+                }
+              }
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k1",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k0",
+                  "text": "Anatomy through interaction",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2",
+                  "text": "AR/VR Organ uses interactive 3D experiences to support learning about the human body. I designed the interface system and interaction flow for organ-focused lessons in immersive environments.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4",
+                  "text": "The project required readable controls, clear information hierarchy, and consistent visual feedback across Unity-based AR and VR scenes.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k7",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6",
+                  "text": "What I do",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k9",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8",
+                  "text": "Designed a minimalist mobile UI for an AR/VR educational application, optimizing screen space and visual clarity.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kb",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ka",
+                  "text": "Created logos, branding elements, and custom backgrounds using Figma.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kd",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kc",
+                  "text": "Built a modular Unity UI system with reusable button components and dynamic color variations.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kf",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ke",
+                  "text": "Prepared and optimized UI assets through slicing and export workflows for Unity integration.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kh",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kg",
+                  "text": "Implemented UI layouts directly in Unity while maintaining design accuracy and interactivity.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kj",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ki",
+                  "text": "Conducted functional and regression testing for an Android-based AR educational application, covering UI, audio, animations, marker tracking, 3D model rendering, and interactive features.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kl",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kk",
+                  "text": "Designed and executed test cases across multiple application builds, documenting results and retesting fixes.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kn",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "km",
+                  "text": "Executed 252 test cases, achieving an 88% pass rate, with 27 failed, 1 blocked, and 16 not run.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kp",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ko",
+                  "text": "Identified 5 critical-severity test cases affecting core application functionality.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kr",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kq",
+                  "text": "Reported bugs with severity levels, tracked their status, and verified fixes through retesting.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kt",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ks",
+                  "text": "Independently fixed minor UI and functional bugs to improve application stability and user experience.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kv",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ku",
+                  "text": "Tested feature interactions and switching scenarios to verify functionality and identify potential issues.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            }
+          ],
+          "stage": "Released",
+          "source_url": "https://nacila.itch.io/",
+          "start_date": "2026-03-01",
+          "end_date": "2026-05-31"
+        }
+      },
+      {
+        "id": "astronaut-farm",
+        "slug": "astronaut-farm",
+        "status": "published",
+        "data": {
+          "title": "Astronaut Farm",
+          "description": "A growing 16×16 pixel-art pack with crops, minerals, fungi, buildings, furniture, terrain, and an animated astronaut for cozy sci-fi games.",
+          "work": "$ref:itch-assets-creator",
+          "tools": ["$ref:aseprite", "$ref:figma"],
+          "cover": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/astronaut-farm/tamnel-gameassets-store.png",
+              "alt": "Astronaut Farm"
+            }
+          },
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/astronaut-farm/gallery-1.gif",
+                  "alt": "Astronaut Farm"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/astronaut-farm/gallery-2.png",
+                  "alt": "Astronaut Farm"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/astronaut-farm/mockupworld-industrial14.png",
+                  "alt": "Astronaut Farm"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/astronaut-farm/crops.gif",
+                  "alt": "Astronaut Farm"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/astronaut-farm/borumah2.png",
+                  "alt": "Astronaut Farm"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/astronaut-farm/borumah1.png",
+                  "alt": "Astronaut Farm"
+                }
+              }
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "kx",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kw",
+                  "text": "Farming, far from home",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kz",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ky",
+                  "text": "Astronaut Farm combines the warmth of a farming game with a compact science-fiction world. The expanding pack includes 11 crops, more than 90 minerals, over 30 outdoor decorations, 10+ fungi, 10+ buildings, furniture, and an astronaut with walking and defeat animations.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k11",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k10",
+                  "text": "Its terrain system covers land, paths, water, farmland, room building, and world barriers. Every object is designed to stay readable on a 16×16 grid while carrying enough personality to suggest a much larger world. Free personal use and paid commercial licenses are available on Itch.io.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "stage": "In development",
+          "source_url": "https://nacila.itch.io/16-x-16-astronaut-farm",
+          "start_date": "2025-08-13"
+        }
+      },
+      {
+        "id": "blooper",
+        "slug": "blooper",
+        "status": "published",
+        "data": {
+          "title": "Blooper",
+          "description": "A cozy, meme-driven puzzle and stealth game about a looper worm searching for a lost bottle from the sewer to Mount Merapi.",
+          "tools": ["$ref:unity", "$ref:csharp"],
+          "cover": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/blooper/cover.png",
+              "alt": "Blooper"
+            }
+          },
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/blooper/gallery-1.png",
+                  "alt": "Blooper"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/blooper/gallery-2.png",
+                  "alt": "Blooper"
+                }
+              }
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k13",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k12",
+                  "text": "So absurd, it is cool",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k15",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k14",
+                  "text": "Blooper follows a looper worm whose search for a missing bottle becomes an unexpected journey from a sewer to Mount Merapi and finally a museum. The premise transforms a familiar Asian household meme about losing “mom’s bottle” into a humorous game objective.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k17",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k16",
+                  "text": "Created for GAMESEED 2026, the browser-playable game combines puzzle, stealth, cozy, and single-player elements. It uses Unity, C#, and DOTween, was made without generative AI, and remains in development.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "stage": "In development",
+          "source_url": "https://nacila.itch.io/blooper",
+          "start_date": "2026-06-30"
+        }
+      },
+      {
+        "id": "butet-mengajar",
+        "slug": "butet-mengajar",
+        "status": "published",
+        "data": {
+          "title": "Butet Mengajar",
+          "description": "Gamification icons for a mobile learning platform that helps students prepare for Indonesia’s SNBT university entrance exam.",
+          "tools": ["$ref:figma", "$ref:jitter", "$ref:lottie"],
+          "cover": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/cover.png",
+              "alt": "Butet Mengajar"
+            }
+          },
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/gallery-1.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/gallery-2.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/screenshot-2026-07-16-194624.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/screenshot-2026-07-16-194642.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/screenshot-2026-07-16-194701.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/screenshot-2026-07-16-194731.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/screenshot-2026-07-16-194801.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/screenshot-2026-07-16-194846.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/screenshot-2026-07-16-194924.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/screenshot-2026-07-16-194939.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/frame-21.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/frame-22.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/frame-23.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/butet-mengajar/frame-24.png",
+                  "alt": "Butet Mengajar"
+                }
+              }
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k19",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k18",
+                  "text": "Learning progress made visible",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1b",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1a",
+                  "text": "I designed a family of mobile-app icons for Butet Mengajar’s gamified SNBT preparation experience. The work focused on turning study milestones and learning activities into clear, encouraging visual rewards.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1d",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1c",
+                  "text": "The icon system was created in Figma, animated with Jitter, and prepared for lightweight in-app delivery with Lottie.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "stage": "Released",
+          "source_url": "https://portofolio-self-chi.vercel.app/",
+          "start_date": "2026-02-01",
+          "end_date": "2026-05-31"
+        }
+      },
+      {
+        "id": "herbatech",
+        "slug": "herbatech",
+        "status": "published",
+        "data": {
+          "title": "Herbatech",
+          "description": "A released collection of pixel-art environments and game assets developed during a focused one-month production cycle.",
+          "tools": ["$ref:aseprite", "$ref:figma"],
+          "cover": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/herbatech/cover.png",
+              "alt": "Herbatech"
+            }
+          },
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/herbatech/gallery-1.png",
+                  "alt": "Herbatech"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/herbatech/gallery-2.png",
+                  "alt": "Herbatech"
+                }
+              }
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k1f",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1e",
+                  "text": "Nature, technology, and compact worlds",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1h",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1g",
+                  "text": "Herbatech is a one-month 2D pixel-art project exploring game environments and production-ready assets. I developed the visual language in Aseprite and used Figma to organize and present the work.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1j",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1i",
+                  "text": "The released collection brings natural forms and technological details together in scenes designed to remain readable at game scale.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "stage": "Released",
+          "source_url": "https://nacila.itch.io/herbatech-assets",
+          "start_date": "2025-01-01"
+        }
+      },
+      {
+        "id": "litter-factory",
+        "slug": "litter-factory",
+        "status": "published",
+        "data": {
+          "title": "Litter Factory",
+          "description": "A game UI/UX system for a 3D recycling arcade game that turns waste sorting into a clear, playful interaction.",
+          "tools": ["$ref:unity", "$ref:figma"],
+          "cover": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/litter-factory/cover.png",
+              "alt": "Litter Factory"
+            }
+          },
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/litter-factory/gallery-1.png",
+                  "alt": "Litter Factory"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/litter-factory/gallery-2.png",
+                  "alt": "Litter Factory"
+                }
+              }
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k1l",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1k",
+                  "text": "Recycling at arcade speed",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1n",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1m",
+                  "text": "I designed the interface system for Litter Factory, a 3D arcade game centered on recycling. The UI communicates objectives, status, settings, and player feedback without interrupting the pace of play.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1p",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1o",
+                  "text": "Layouts were designed in Figma and prepared for implementation in Unity, with an emphasis on quick scanning and approachable environmental education.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "stage": "Released",
+          "source_url": "https://portofolio-self-chi.vercel.app/",
+          "start_date": "2026-03-01",
+          "end_date": "2026-05-31"
+        }
+      },
+      {
+        "id": "magicaffeine",
+        "slug": "magicaffeine",
+        "status": "published",
+        "data": {
+          "title": "Magicaffeine",
+          "description": "A ten-day pixel-art environment study for a student simulation game, combining magical atmosphere with everyday spaces.",
+          "tools": ["$ref:aseprite"],
+          "cover": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/magicaffeine/cover.png",
+              "alt": "Magicaffeine"
+            }
+          },
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/magicaffeine/gallery-1.png",
+                  "alt": "Magicaffeine"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/magicaffeine/gallery-2.png",
+                  "alt": "Magicaffeine"
+                }
+              }
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k1r",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1q",
+                  "text": "Everyday spaces with a magical edge",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1t",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1s",
+                  "text": "For Magicaffeine, I created pixel-art environment assets during a focused ten-day production period. The scenes support a student-made simulation game and establish its visual setting through compact, readable details.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1v",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1u",
+                  "text": "The artwork was produced in Aseprite with attention to cohesive palettes, environmental storytelling, and game-scale clarity.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "stage": "Released",
+          "source_url": "https://amamiyarn.itch.io/93-si-tanpa-cahaya-student-magicaffeine",
+          "start_date": "2025-01-01"
+        }
+      },
+      {
+        "id": "triblock-dash",
+        "slug": "triblock-dash",
+        "status": "published",
+        "data": {
+          "title": "Triblock Dash",
+          "description": "Pixel-art environment assets for a compact platformer and adventure game, built around readable shapes and energetic color.",
+          "tools": ["$ref:aseprite", "$ref:figma"],
+          "cover": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/triblock-dash/cover.png",
+              "alt": "Triblock Dash"
+            }
+          },
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/triblock-dash/gallery-1.png",
+                  "alt": "Triblock Dash"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/triblock-dash/gallery-2.png",
+                  "alt": "Triblock Dash"
+                }
+              }
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k1x",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1w",
+                  "text": "A bright world built for movement",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1z",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1y",
+                  "text": "Triblock Dash is a one-month 2D art project focused on environment assets for platformer and adventure gameplay. I created the pixel-art scenes and supporting visual presentation using Aseprite and Figma.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k21",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k20",
+                  "text": "The work balances playful detail with silhouettes that remain legible while the player is moving quickly through a level.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "stage": "Released",
+          "source_url": "https://portofolio-self-chi.vercel.app/",
+          "start_date": "2025-01-01"
+        }
+      },
+      {
+        "id": "what-it-are-you",
+        "slug": "what-it-are-you",
+        "status": "published",
+        "data": {
+          "title": "What IT Are You?",
+          "description": "A browser-based pixel-art visual novel that matches player personality choices with roles in the IT field.",
+          "tools": ["$ref:unity", "$ref:csharp", "$ref:aseprite", "$ref:figma"],
+          "cover": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/what-it-are-you/cover.png",
+              "alt": "What IT Are You?"
+            }
+          },
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/what-it-are-you/gallery-1.png",
+                  "alt": "What IT Are You?"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/what-it-are-you/gallery-2.png",
+                  "alt": "What IT Are You?"
+                }
+              }
+            },
+            {
+              "image": {
+                "$media": {
+                  "url": "https://raw.githubusercontent.com/najla-nuricia/portofolio-v2/b2f8140b98191bfa947067dbb2aa9806cb975096/src/content/project/what-it-are-you/gallery-3.png",
+                  "alt": "What IT Are You?"
+                }
+              }
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k23",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k22",
+                  "text": "Finding a place in technology",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k25",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k24",
+                  "text": "What IT Are You? is a four-month narrative game designed, programmed, and illustrated as a complete solo-development project. Player choices reveal personality traits and suggest an IT career that may suit them.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k27",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k26",
+                  "text": "The released HTML5 visual novel was built in Unity with C#. Its original 2D pixel art and interface were created with Aseprite and Figma. The game is single-player, uses a fantasy post-apocalyptic setting, and was made without generative AI.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "stage": "Released",
+          "source_url": "https://nacila.itch.io/what-it-are-you",
+          "start_date": "2025-01-01"
+        }
+      }
+    ],
+    "artworks": [
+      {
+        "id": "art-01",
+        "slug": "art-01",
+        "status": "published",
+        "data": {
+          "title": "Artwork 01",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-01.webp"
+          },
+          "position": 0,
+          "featured": true
+        }
+      },
+      {
+        "id": "art-11",
+        "slug": "art-11",
+        "status": "published",
+        "data": {
+          "title": "Artwork 11",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-11.webp"
+          },
+          "position": 1,
+          "featured": true
+        }
+      },
+      {
+        "id": "art-03",
+        "slug": "art-03",
+        "status": "published",
+        "data": {
+          "title": "Artwork 03",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-03.webp"
+          },
+          "position": 2,
+          "featured": true
+        }
+      },
+      {
+        "id": "art-40",
+        "slug": "art-40",
+        "status": "published",
+        "data": {
+          "title": "Artwork 40",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-40.webp"
+          },
+          "position": 3,
+          "featured": true
+        }
+      },
+      {
+        "id": "art-07",
+        "slug": "art-07",
+        "status": "published",
+        "data": {
+          "title": "Artwork 07",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-07.webp"
+          },
+          "position": 4,
+          "featured": true
+        }
+      },
+      {
+        "id": "art-30",
+        "slug": "art-30",
+        "status": "published",
+        "data": {
+          "title": "Artwork 30",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-30.webp"
+          },
+          "position": 5,
+          "featured": true
+        }
+      },
+      {
+        "id": "art-31",
+        "slug": "art-31",
+        "status": "published",
+        "data": {
+          "title": "mY",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-31.webp"
+          },
+          "position": 6,
+          "featured": true
+        }
+      },
+      {
+        "id": "art-04",
+        "slug": "art-04",
+        "status": "published",
+        "data": {
+          "title": "Artwork 04",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-04.webp"
+          },
+          "position": 7,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-02",
+        "slug": "art-02",
+        "status": "published",
+        "data": {
+          "title": "Artwork 02",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-02.webp"
+          },
+          "position": 8,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-05",
+        "slug": "art-05",
+        "status": "published",
+        "data": {
+          "title": "Artwork 05",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-05.webp"
+          },
+          "position": 9,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-06",
+        "slug": "art-06",
+        "status": "published",
+        "data": {
+          "title": "Artwork 06",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-06.webp"
+          },
+          "position": 10,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-08",
+        "slug": "art-08",
+        "status": "published",
+        "data": {
+          "title": "Artwork 08",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-08.webp"
+          },
+          "position": 11,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-09",
+        "slug": "art-09",
+        "status": "published",
+        "data": {
+          "title": "Artwork 09",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-09.webp"
+          },
+          "position": 12,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-10",
+        "slug": "art-10",
+        "status": "published",
+        "data": {
+          "title": "Artwork 10",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-10.webp"
+          },
+          "position": 13,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-12",
+        "slug": "art-12",
+        "status": "published",
+        "data": {
+          "title": "Artwork 12",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-12.webp"
+          },
+          "position": 14,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-13",
+        "slug": "art-13",
+        "status": "published",
+        "data": {
+          "title": "Artwork 13",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-13.webp"
+          },
+          "position": 15,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-14",
+        "slug": "art-14",
+        "status": "published",
+        "data": {
+          "title": "Artwork 14",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-14.webp"
+          },
+          "position": 16,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-15",
+        "slug": "art-15",
+        "status": "published",
+        "data": {
+          "title": "Artwork 15",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-15.webp"
+          },
+          "position": 17,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-16",
+        "slug": "art-16",
+        "status": "published",
+        "data": {
+          "title": "Artwork 16",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-16.webp"
+          },
+          "position": 18,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-17",
+        "slug": "art-17",
+        "status": "published",
+        "data": {
+          "title": "Artwork 17",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-17.webp"
+          },
+          "position": 19,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-18",
+        "slug": "art-18",
+        "status": "published",
+        "data": {
+          "title": "Artwork 18",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-18.webp"
+          },
+          "position": 20,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-19",
+        "slug": "art-19",
+        "status": "published",
+        "data": {
+          "title": "Artwork 19",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-19.webp"
+          },
+          "position": 21,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-20",
+        "slug": "art-20",
+        "status": "published",
+        "data": {
+          "title": "Artwork 20",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-20.webp"
+          },
+          "position": 22,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-22",
+        "slug": "art-22",
+        "status": "published",
+        "data": {
+          "title": "Artwork 22",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-22.webp"
+          },
+          "position": 23,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-23",
+        "slug": "art-23",
+        "status": "published",
+        "data": {
+          "title": "Artwork 23",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-23.webp"
+          },
+          "position": 24,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-24",
+        "slug": "art-24",
+        "status": "published",
+        "data": {
+          "title": "Artwork 24",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-24.webp"
+          },
+          "position": 25,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-25",
+        "slug": "art-25",
+        "status": "published",
+        "data": {
+          "title": "Artwork 25",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-25.webp"
+          },
+          "position": 26,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-26",
+        "slug": "art-26",
+        "status": "published",
+        "data": {
+          "title": "Artwork 26",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-26.webp"
+          },
+          "position": 27,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-27",
+        "slug": "art-27",
+        "status": "published",
+        "data": {
+          "title": "Artwork 27",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-27.webp"
+          },
+          "position": 28,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-28",
+        "slug": "art-28",
+        "status": "published",
+        "data": {
+          "title": "Artwork 28",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-28.webp"
+          },
+          "position": 29,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-29",
+        "slug": "art-29",
+        "status": "published",
+        "data": {
+          "title": "Artwork 29",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-29.webp"
+          },
+          "position": 30,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-32",
+        "slug": "art-32",
+        "status": "published",
+        "data": {
+          "title": "Artwork 32",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-32.webp"
+          },
+          "position": 31,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-33",
+        "slug": "art-33",
+        "status": "published",
+        "data": {
+          "title": "Artwork 33",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-33.webp"
+          },
+          "position": 32,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-34",
+        "slug": "art-34",
+        "status": "published",
+        "data": {
+          "title": "Artwork 34",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-34.webp"
+          },
+          "position": 33,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-35",
+        "slug": "art-35",
+        "status": "published",
+        "data": {
+          "title": "Artwork 35",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-35.webp"
+          },
+          "position": 34,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-36",
+        "slug": "art-36",
+        "status": "published",
+        "data": {
+          "title": "Artwork 36",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-36.webp"
+          },
+          "position": 35,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-37",
+        "slug": "art-37",
+        "status": "published",
+        "data": {
+          "title": "Artwork 37",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-37.webp"
+          },
+          "position": 36,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-38",
+        "slug": "art-38",
+        "status": "published",
+        "data": {
+          "title": "Artwork 38",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-38.webp"
+          },
+          "position": 37,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-39",
+        "slug": "art-39",
+        "status": "published",
+        "data": {
+          "title": "Artwork 39",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-39.webp"
+          },
+          "position": 38,
+          "featured": false
+        }
+      },
+      {
+        "id": "art-41",
+        "slug": "art-41",
+        "status": "published",
+        "data": {
+          "title": "Artwork 41",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/art-41.webp"
+          },
+          "position": 39,
+          "featured": false
+        }
+      },
+      {
+        "id": "3f9b7fd3-02b3-4495-aee2-c5cb144b3c41",
+        "slug": "koleb",
+        "status": "published",
+        "data": {
+          "title": "koleb",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/koleb.png"
+          },
+          "position": 40,
+          "featured": false
+        }
+      },
+      {
+        "id": "c8df2357-5407-4b5b-a17b-f3d2e1e87f22",
+        "slug": "kuda",
+        "status": "published",
+        "data": {
+          "title": "kuda",
+          "image": {
+            "provider": "external",
+            "id": "",
+            "src": "https://nacia.ryuko.my.id/media/art/kuda.png"
+          },
+          "position": 41,
+          "featured": false
+        }
+      }
+    ]
+  }
+}

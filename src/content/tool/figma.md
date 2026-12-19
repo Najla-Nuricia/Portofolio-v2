@@ -1,4 +1,0 @@
----
-name: Figma
-url: https://www.figma.com/
----

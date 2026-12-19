@@ -34,7 +34,7 @@ export default Alchemy.Stack(
       sessionDuration: "24h",
     });
 
-    yield* Cloudflare.Access.Application("PortfolioAdmin", {
+    const adminApp = yield* Cloudflare.Access.Application("PortfolioAdmin", {
       name: "Najla Portfolio authoring area",
       type: "self_hosted",
       domain: `${domain}/_emdash/admin`,
@@ -56,6 +56,7 @@ export default Alchemy.Stack(
         ART_BUCKET: artBucket,
         DATABASE: database,
         SESSION: sessions,
+        CF_ACCESS_AUDIENCE: adminApp.aud,
         PORTFOLIO_IMPORT_KEY: yield* Config.Redacted("PORTFOLIO_IMPORT_KEY").pipe(
           Config.withDefault(Redacted.make("")),
         ),

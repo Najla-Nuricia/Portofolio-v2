@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Local D1 and R2 persist on disk. Wrangler opens them when the dev server starts.

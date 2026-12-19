@@ -38,10 +38,6 @@ export default Alchemy.Stack(
       name: "Najla Portfolio authoring area",
       type: "self_hosted",
       domain: `${domain}/_emdash/admin`,
-      destinations: [
-        { type: "public", uri: `${domain}/_emdash/admin` },
-        { type: "public", uri: `${domain}/_emdash/api/setup` },
-      ],
       policies: [authors.policyId],
       sessionDuration: "24h",
     });
